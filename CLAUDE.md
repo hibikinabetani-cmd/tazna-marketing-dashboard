@@ -17,5 +17,5 @@
 ## 深掘りを追加・修正するとき
 
 - `insights.enc.json` を復号すると `{"items":[…]}` になっている。新しい深掘りは `items` に追加する（新しいものを先頭に）。既存の項目は、依頼がない限り消さない。
-- 各項目の形式：`{id, title, period, as_of, blocks:[…]}`。`blocks` の種類は `summary`（items: 文字列の配列）、`h`、`p`、`note`（text）、`ul`（items: `[太字, 本文]` の配列）、`table`（cols, rows, 任意で cls）。セル内の改行は `\n`。
+- 各項目の形式：`{id, title, period, as_of, blocks:[…]}`。`blocks` の種類は `summary`（items: 文字列の配列）、`h`、`p`、`note`（text）、`ul`（items: `[太字, 本文]` の配列）、`table`（cols, rows, 任意で cls。cls に `heat` を入れると「n (xx%)」のセルが割合に応じて色付く）。セル内の改行は `\n`。
 - 暗号化し直すときは、salt と iv を毎回新しく作る。

@@ -57,6 +57,7 @@ details.ins .ib{padding:0 18px 18px}
 .ins table.matrix td:empty::after{content:'—';color:#cfcec9}
 .ins ul.ipts{margin:0;padding-left:18px}.ins ul.ipts li{margin:6px 0;line-height:1.75}
 .ins .inote{color:var(--t3);font-size:11.5px;margin-top:14px;line-height:1.7}
+.ins table.heat td{text-align:center;font-variant-numeric:tabular-nums;font-size:11.5px}.ins table.heat td:first-child,.ins table.heat td:nth-last-child(2){text-align:left}.ins table.heat td:empty::after{content:'—';color:#cfcec9}.ins table.heat tr:last-child td{font-weight:600;background:#f7f7f5}
 /* /KEEP:insights */
 .sec{font-size:13px;font-weight:600;margin:14px 0 8px;color:var(--t1)}
 .mtd{color:var(--t2);font-size:12.5px;margin:0 0 16px}
@@ -626,7 +627,7 @@ window.__boot = boot;
       else if(b.t==='p') h+=`<p>${esc(b.text)}</p>`;
       else if(b.t==='note') h+=`<div class="inote">${esc(b.text)}</div>`;
       else if(b.t==='ul') h+='<ul class="ipts">'+b.items.map(i=>Array.isArray(i)?`<li><b>${esc(i[0])}</b> ${esc(i[1])}</li>`:`<li>${esc(i)}</li>`).join('')+'</ul>';
-      else if(b.t==='table') h+=`<div class="tblwrap"><table class="${esc(b.cls||'')}"><thead><tr>`+b.cols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map(v=>`<td>${br(v)}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';
+      else if(b.t==='table') h+=`<div class="tblwrap"><table class="${esc(b.cls||'')}"><thead><tr>`+b.cols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map(v=>{ const m=(b.cls||'').includes('heat')&&String(v).match(/\((\d+)%\)/); return m?`<td class="hc" style="background:rgba(27,175,122,${Math.min(.85,+m[1]/70).toFixed(2)})${+m[1]>=40?';color:#fff;font-weight:600':''}">${br(v)}</td>`:`<td>${br(v)}</td>`; }).join('')+'</tr>').join('')+'</tbody></table></div>';
     });
     return h+'</div></details>';
   }
